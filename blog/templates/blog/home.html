@@ -1,0 +1,36 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+
+    {% for post in posts %}
+
+        <article class="card mb-3">
+
+            <div class="card-body">
+
+                <h2>
+
+                    <a
+                    class="text-decoration-none"
+                    href="{% url 'post-detail' post.id %}">
+
+                        {{ post.title }}
+
+                    </a>
+
+                </h2>
+
+                <small class="text-muted">
+
+                    By {{ post.author }}
+                    on {{ post.date_posted }}
+
+                </small>
+
+            </div>
+
+        </article>
+
+    {% endfor %}
+
+{% endblock %}
