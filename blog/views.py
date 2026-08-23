@@ -1,15 +1,23 @@
-from django.shortcuts import render
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from rest_framework.viewsets import ModelViewSet
 
-# Create your views here.
-from .models import Post
+from .models import Category, Post, Comment
 
-class PostListView(ListView):
-    model = Post
-    template_name = 'blog/home.html'  # <app>/<model>_<viewtype>.html
-    context_object_name = 'posts'
-    ordering = ['-date_posted']
+from .serializers import (CategorySerializer,PostSerializer,CommentSerializer,)
 
-class PostDetailView(DetailView):
-    model = Post   
-    template_name = 'blog/post_detail.html'  # <app>/<model>_<viewtype>.html 
+
+class CategoryViewSet(ModelViewSet):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+
+class PostViewSet(ModelViewSet):
+    queryset = Post.objects.select_related('category').prefetch_related('comment_set')
+
+    serializer_class = PostSerializer
+
+    filterset_fields = ['category']
+
+
+class CommentViewSet(ModelViewSet):
+    queryset = Comment.objects.all()
+    serializer_class = CommentSerializer
